@@ -2,7 +2,7 @@
 
 ![LifeInbox banner](assets/banner.svg)
 
-[![Live on Vercel](https://img.shields.io/badge/Live_demo-Vercel-142357?style=for-the-badge&logo=vercel)](https://lifeinbox-amjad.vercel.app)
+[![Live on Vercel](https://img.shields.io/badge/Live_site-Vercel-142357?style=for-the-badge&logo=vercel)](https://lifeinbox-amjad.vercel.app)
 ![Next.js](https://img.shields.io/badge/Next.js-14-111827?style=for-the-badge&logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-087F67?style=for-the-badge&logo=supabase&logoColor=white)
@@ -10,15 +10,15 @@
 
 **Turn bills, appointment emails and travel documents into reminders you can check off.**
 
-[Try the demo](https://lifeinbox-amjad.vercel.app) · [Features](#features) · [Local setup](#local-setup)
+[Open LifeInbox](https://lifeinbox-amjad.vercel.app) · [Features](#features) · [Local setup](#local-setup)
 
 </div>
 
 ## Preview
 
-[![LifeInbox showing four sample reminders with the electricity bill checked off](assets/inbox.png)](https://lifeinbox-amjad.vercel.app)
+[![LifeInbox sign-in screen](assets/login.png)](https://lifeinbox-amjad.vercel.app)
 
-The public demo uses sample data. Check off a reminder to update the progress bar, then select **Reset demo** or refresh to start over.
+The site opens on the sign-in screen. Accounts and private inboxes require a configured Supabase project.
 
 ## Features
 
@@ -30,7 +30,7 @@ With the backend and delivery services configured, LifeInbox lets you
 
 ## Local setup
 
-Run the demo with Node.js and npm.
+Run LifeInbox with Node.js and npm.
 
 ```sh
 git clone https://github.com/AmjadAzward/LifeInBox.git

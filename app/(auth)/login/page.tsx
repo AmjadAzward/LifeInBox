@@ -67,7 +67,7 @@ export default function LoginPage() {
       <p className="text-sm text-muted-foreground mt-1.5">
         Sign in to your LifeInbox account
       </p>
-      {!hasSupabaseConfig && <p className="mt-4 rounded-lg bg-warning/10 p-3 text-sm text-warning">Authentication is not configured. Add the Supabase public URL and anonymous key to <code>.env.local</code>, then restart the server.</p>}
+      {!hasSupabaseConfig && <p className="mt-4 rounded-lg bg-warning/10 p-3 text-sm text-warning">Sign-in is unavailable until Supabase is connected.</p>}
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">
         <div className="space-y-2">

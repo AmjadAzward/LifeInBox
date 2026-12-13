@@ -5,7 +5,10 @@ export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request: { headers: request.headers } });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return response;
+  const protectedRoute = request.nextUrl.pathname.startsWith('/app');
+  if (!url || !key) {
+    return protectedRoute ? NextResponse.redirect(new URL('/login', request.url)) : response;
+  }
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -24,7 +27,6 @@ export async function middleware(request: NextRequest) {
   });
   const { data, error } = await supabase.auth.getClaims();
   const authenticated = !error && Boolean(data?.claims.sub);
-  const protectedRoute = request.nextUrl.pathname.startsWith('/app');
   const authRoute = ['/login', '/register', '/forgot-password'].includes(request.nextUrl.pathname);
   if (protectedRoute && !authenticated) return NextResponse.redirect(new URL('/login', request.url));
   if (authRoute && authenticated) return NextResponse.redirect(new URL('/app', request.url));

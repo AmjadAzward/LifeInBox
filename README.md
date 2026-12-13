@@ -1,30 +1,52 @@
-# LifeInbox
+<div align="center">
 
-LifeInbox turns images, PDFs, emails, and typed notes into structured life items with dates, actions, private documents, and scheduled reminders.
+![LifeInbox banner](assets/banner.svg)
 
-## Stack
+[![Live on Vercel](https://img.shields.io/badge/Live_demo-Vercel-142357?style=for-the-badge&logo=vercel)](https://lifeinbox-amjad.vercel.app)
+![Next.js](https://img.shields.io/badge/Next.js-14-111827?style=for-the-badge&logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-087F67?style=for-the-badge&logo=supabase&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-036985?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-- Next.js 13, React, TypeScript, Tailwind and Radix UI
-- Supabase Auth, Postgres, row-level security and private Storage
-- OpenAI structured extraction for images, PDFs and text
-- Resend email and standards-based Web Push
-- Vitest
+**Turn bills, appointment emails and travel documents into reminders you can check off.**
+
+[Try the demo](https://lifeinbox-amjad.vercel.app) · [Features](#features) · [Local setup](#local-setup)
+
+</div>
+
+## Preview
+
+[![LifeInbox showing four sample reminders with the electricity bill checked off](assets/inbox.png)](https://lifeinbox-amjad.vercel.app)
+
+The public demo uses sample data. Check off a reminder to update the progress bar, then select **Reset demo** or refresh to start over.
+
+## Features
+
+With the backend and delivery services configured, LifeInbox lets you
+
+- Capture dates and next steps from images, PDFs, emails and notes.
+- Keep supporting documents in private Supabase storage.
+- Schedule reminders by category and receive them by email or browser notification.
 
 ## Local setup
 
-1. Run `npm install`.
-2. Copy `.env.example` to `.env.local` and supply the service credentials.
-3. Create a Supabase project and apply `supabase/migrations/202609230001_initial.sql` in its SQL editor or with the Supabase CLI.
-4. Enable Google in Supabase Auth and add `/auth/callback` to the allowed redirect URLs.
-6. Schedule `POST /api/cron/reminders` with `Authorization: Bearer <CRON_SECRET>` at least once per minute.
-7. Run `npm run dev`.
+Run the demo with Node.js and npm.
 
-The application intentionally returns a clear `503` for optional AI operations when the key is absent. Supabase variables are required for authenticated application routes.
+```sh
+git clone https://github.com/AmjadAzward/LifeInBox.git
+cd LifeInBox
+npm ci
+npm run dev
+```
 
-## Verification
+Open [localhost:3000](http://localhost:3000).
 
-Run `npm run typecheck`, `npm test`, `npm run lint`, and `npm run build` before deployment.
+### Enable accounts and reminders
 
-## Security model
+1. Apply every SQL file in [supabase/migrations](supabase/migrations) in filename order.
+2. Copy the settings from [.env.example](.env.example) into `.env.local`. Set the app URL, Supabase URL, anonymous key and server-only service role key.
+3. For Google sign-in, enable the provider in Supabase and allow your app’s `/auth/callback` URL.
+4. Configure extraction, email and Web Push credentials as needed. Schedule a POST to `/api/cron/reminders` every minute with the header `Authorization: Bearer <CRON_SECRET>`.
+5. Restart the dev server. For Vercel, set the same variables in project settings and redeploy.
 
-Every user-owned table has row-level security. Documents are stored in a private bucket beneath the authenticated user ID and are served through short-lived signed URLs. Privileged account deletion and reminder delivery use the service-role key only on the server.
+Run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build` to verify changes.

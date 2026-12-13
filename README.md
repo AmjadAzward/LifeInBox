@@ -8,45 +8,47 @@
 ![Supabase](https://img.shields.io/badge/Supabase-087F67?style=for-the-badge&logo=supabase&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-036985?style=for-the-badge&logo=tailwindcss&logoColor=white)
 
-**Turn bills, appointment emails and travel documents into reminders you can check off.**
+**Keep track of bills, appointments and deadlines in one private inbox.**
 
-[Open LifeInbox](https://lifeinbox-amjad.vercel.app) · [Features](#features) · [Local setup](#local-setup)
+[Open LifeInbox](https://lifeinbox-amjad.vercel.app) · [Overview](#overview) · [Quick start](#quick-start)
 
 </div>
 
-## Preview
+---
 
-[![LifeInbox sign-in screen](assets/login.png)](https://lifeinbox-amjad.vercel.app)
+## Overview
 
-The site opens on the sign-in screen. Accounts and private inboxes require a configured Supabase project.
+Upload a bill, save a booking or type a note. LifeInbox keeps the document with its due date and shows what needs attention today.
 
-## Features
+[![LifeInbox dashboard showing a bill due today and an upcoming dental appointment and return deadline](assets/dashboard.png)](https://lifeinbox-amjad.vercel.app)
 
-With the backend and delivery services configured, LifeInbox lets you
+| View | What you can do |
+| --- | --- |
+| **Home** | Review urgent items and upcoming deadlines. |
+| **Calendar** | See appointments, renewals and payment dates together. |
+| **Documents** | Find the original PDF or image in private Supabase storage. |
+| **Settings** | Choose when to receive email and browser reminders. |
 
-- Capture dates and next steps from images, PDFs, emails and notes.
-- Keep supporting documents in private Supabase storage.
-- Schedule reminders by category and receive them by email or browser notification.
+## Quick start
 
-## Local setup
-
-Run LifeInbox with Node.js and npm.
+Use Node.js, npm and a Supabase project.
 
 ```sh
 git clone https://github.com/AmjadAzward/LifeInBox.git
 cd LifeInBox
 npm ci
-npm run dev
+cp .env.example .env.local
 ```
 
-Open [localhost:3000](http://localhost:3000).
+1. Apply the [database migrations](supabase/migrations) in filename order.
+2. In `.env.local`, set `NEXT_PUBLIC_APP_URL` to `http://localhost:3000` and fill in the Supabase URL, anonymous key and server-only service role key.
+3. Allow `http://localhost:3000/auth/callback**` in Supabase Auth. Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 
-### Enable accounts and reminders
+<details>
+<summary><strong>Vercel and optional services</strong></summary>
 
-1. Apply every SQL file in [supabase/migrations](supabase/migrations) in filename order.
-2. Copy the settings from [.env.example](.env.example) into `.env.local`. Set the app URL, Supabase URL, anonymous key and server-only service role key.
-3. Set the Supabase Auth site URL and allow your app’s `/auth/callback**` redirects. For Google sign-in, enable the provider and set `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
-4. Configure extraction, email and Web Push credentials as needed. Schedule a POST to `/api/cron/reminders` every minute with the header `Authorization: Bearer <CRON_SECRET>`.
-5. Restart the dev server. For Vercel, set the same variables in project settings and redeploy.
+- Set the same variables in Vercel using your production URL. Update the Supabase Auth site URL and allowed callback URLs, then redeploy.
+- For Google sign-in, enable the provider in Supabase and set `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
+- See [.env.example](.env.example) for document extraction, email and Web Push settings. To deliver reminders, schedule a POST to `/api/cron/reminders` every minute with the header `Authorization: Bearer <CRON_SECRET>`.
 
-Run `npm run typecheck`, `npm test`, `npm run lint` and `npm run build` to verify changes.
+</details>

@@ -32,6 +32,7 @@ const countries = [
 export default function RegisterPage() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     fullName: '',
@@ -73,11 +74,26 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const { error } = await createClient().auth.signUp({ email: form.email, password: form.password, options: { captchaToken, emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`, data: { full_name: form.fullName, country: form.country, timezone: form.timezone } } });
+      const { data, error } = await createClient().auth.signUp({ email: form.email, password: form.password, options: { captchaToken, emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`, data: { full_name: form.fullName, country: form.country, timezone: form.timezone } } });
       if (error) throw error;
+      if (!data.session) {
+        setConfirmationSent(true);
+        setLoading(false);
+        return;
+      }
     } catch (error) { setErrors({ email: error instanceof Error ? error.message : 'Registration failed.' }); setLoading(false); return; }
     router.push('/onboarding');
   };
+
+  if (confirmationSent) {
+    return (
+      <div className="space-y-4" role="status">
+        <h1 className="text-2xl font-bold">Check your email</h1>
+        <p>Open the confirmation link sent to {form.email} in this browser to finish setting up your account.</p>
+        <Link href="/login" className="inline-block font-medium underline">Back to sign in</Link>
+      </div>
+    );
+  }
 
   return (
     <div className="animate-fade-in-up">

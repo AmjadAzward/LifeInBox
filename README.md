@@ -45,7 +45,7 @@ Open [localhost:3000](http://localhost:3000).
 
 1. Apply every SQL file in [supabase/migrations](supabase/migrations) in filename order.
 2. Copy the settings from [.env.example](.env.example) into `.env.local`. Set the app URL, Supabase URL, anonymous key and server-only service role key.
-3. For Google sign-in, enable the provider in Supabase and allow your app’s `/auth/callback` URL.
+3. Set the Supabase Auth site URL and allow your app’s `/auth/callback**` redirects. For Google sign-in, enable the provider and set `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
 4. Configure extraction, email and Web Push credentials as needed. Schedule a POST to `/api/cron/reminders` every minute with the header `Authorization: Bearer <CRON_SECRET>`.
 5. Restart the dev server. For Vercel, set the same variables in project settings and redeploy.
 
